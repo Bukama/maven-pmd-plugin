@@ -153,10 +153,16 @@ public class PmdViolationCheckMojo extends AbstractPmdViolationCheckMojo<Violati
      * list of available rules.
      * Defaults to a custom ruleset provided by this maven plugin
      * (<code>/rulesets/java/maven-pmd-plugin-default.xml</code>).
+     * <p>
+     * Since 3.29.0, the rulesets can also be set on the command line via the user property <code>pmd.rulesets</code>,
+     * e.g. <code>-Dpmd.rulesets=/category/java/bestpractices.xml,config/pmd/custom.xml</code>. Multiple rulesets
+     * are separated by commas. Note: If <code>rulesets</code> is configured explicitly in the POM, that configuration
+     * takes precedence and the user property is ignored.
+     * </p>
      *
      * @since 3.29.0
      */
-    @Parameter
+    @Parameter(property = "pmd.rulesets")
     private String[] rulesets = new String[] {"/rulesets/java/maven-pmd-plugin-default.xml"};
 
     /**

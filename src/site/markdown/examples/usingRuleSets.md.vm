@@ -66,6 +66,26 @@ See [Making Rulesets](https://docs.pmd-code.org/pmd-doc-${pmdVersion}/pmd_userdo
 </project>
 ```
 
+## Specifying rule sets on the command line
+
+Since version 3.29.0, the rule sets can also be specified on the command line with the user property `pmd.rulesets`. This works for the report goal `pmd` and for the check goal `check`. Multiple rule sets are separated by commas:
+
+```
+mvn pmd:check -Dpmd.rulesets=/category/java/bestpractices.xml,config/pmd/strings.xml
+```
+
+**Note:** A `<rulesets>` element configured in the POM always takes precedence over the user property. If the POM configures `<rulesets>`, `-Dpmd.rulesets` is ignored. To keep the rule sets in the POM and still be able to override them from the command line, leave `<rulesets>` out of the POM and set a default value for the property instead:
+
+```xml
+<project>
+  ...
+  <properties>
+    <pmd.rulesets>/category/java/bestpractices.xml,config/pmd/strings.xml</pmd.rulesets>
+  </properties>
+  ...
+</project>
+```
+
 # The default ruleset
 
 This is an excerpt of the ruleset `/rulesets/java/maven-pmd-plugin-default.xml`. It contains only rules for Java. If you use a different language, you'll need to specify your own custom ruleset.
